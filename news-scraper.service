@@ -1,0 +1,15 @@
+[Unit]
+Description=Naver News Scraper Service
+After=network.target
+
+[Service]
+Type=simple
+User=%USER%
+WorkingDirectory=%WORKDIR%
+Environment="PATH=%PYTHON_PATH%"
+ExecStart=%PYTHON_PATH%/python %WORKDIR%/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

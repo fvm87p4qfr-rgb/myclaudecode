@@ -88,21 +88,48 @@ Gmail을 사용하는 경우, 2단계 인증을 활성화하고 앱 비밀번호
 python main.py --now
 ```
 
-### 스케줄러 모드 (지속 실행)
+### 매일 오전 8시 자동 실행 설정
+
+#### 방법 1: Cron 사용 (가장 간단, 추천)
+
+자동 설정 스크립트 실행:
+```bash
+./setup_cron.sh
+```
+
+또는 수동으로 설정:
+```bash
+# Cron 편집기 열기
+crontab -e
+
+# 다음 줄 추가 (프로젝트 경로를 실제 경로로 변경)
+0 8 * * * cd /home/user/myclaudecode && python3 /home/user/myclaudecode/main.py --now >> /home/user/myclaudecode/cron.log 2>&1
+```
+
+Cron 작업 확인:
+```bash
+crontab -l
+```
+
+로그 확인:
+```bash
+tail -f /home/user/myclaudecode/cron.log
+```
+
+#### 방법 2: 스케줄러 모드 (24시간 실행)
+
+프로그램을 계속 실행하면서 매일 8시에 자동 실행:
 ```bash
 python main.py
 ```
 
-프로그램은 백그라운드에서 계속 실행되며, 매일 설정된 시간(기본: 오전 8시)에 자동으로 뉴스를 스크래핑하고 이메일을 발송합니다.
-
-### 백그라운드 실행 (Linux/Mac)
-
-#### nohup 사용
+백그라운드 실행 (nohup):
 ```bash
 nohup python main.py > scraper.log 2>&1 &
 ```
 
-#### systemd 서비스 등록 (권장)
+#### 방법 3: systemd 서비스 (서버 환경 권장)
+
 `/etc/systemd/system/news-scraper.service` 파일 생성:
 
 ```ini
@@ -129,6 +156,12 @@ sudo systemctl enable news-scraper
 sudo systemctl start news-scraper
 sudo systemctl status news-scraper
 ```
+
+### 권장 방법
+
+- **개인 PC/Mac**: Cron 사용 (방법 1)
+- **서버 환경**: systemd 서비스 (방법 3)
+- **테스트**: 즉시 실행
 
 ## 프로젝트 구조
 
