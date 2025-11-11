@@ -81,6 +81,71 @@ Gmail을 사용하는 경우, 2단계 인증을 활성화하고 앱 비밀번호
 3. 보안 > 앱 비밀번호 생성
 4. 생성된 16자리 비밀번호를 `.env` 파일의 `SENDER_PASSWORD`에 입력
 
+## Windows EXE 버전 (Python 없이 실행)
+
+Python을 설치하지 않고도 Windows에서 실행할 수 있는 exe 파일을 만들 수 있습니다.
+
+### EXE 파일 빌드 (Windows에서 실행)
+
+1. **필요한 패키지 설치** (처음 한 번만)
+```bash
+pip install -r requirements.txt
+pip install pyinstaller
+```
+
+2. **EXE 빌드**
+```bash
+# 방법 1: 배치 파일 사용 (추천)
+build_exe.bat
+
+# 방법 2: Python 스크립트 사용
+python build_exe.py
+```
+
+3. **생성된 파일**
+- `dist/NewsScraperScheduler.exe` - 실행 파일
+- 이 파일을 원하는 위치에 복사
+
+### EXE 사용 방법
+
+1. **환경 설정**
+- exe 파일과 같은 폴더에 `.env` 파일 생성
+- `.env.example`을 참고하여 이메일 설정 입력
+
+2. **즉시 실행 (테스트)**
+```bash
+# 방법 1: 직접 실행
+NewsScraperScheduler.exe --now
+
+# 방법 2: 배치 파일 사용
+run_now.bat
+```
+
+3. **매일 오전 8시 자동 실행 설정**
+```bash
+# 관리자 권한으로 실행
+setup_windows_task.bat
+```
+
+이 스크립트는 Windows 작업 스케줄러에 자동으로 등록합니다.
+
+### Windows 작업 스케줄러 수동 설정
+
+1. 시작 메뉴에서 "작업 스케줄러" 검색 및 실행
+2. "작업 만들기" 클릭
+3. **일반 탭**:
+   - 이름: 네이버 뉴스 스크래퍼
+   - 가장 높은 수준의 권한으로 실행 체크
+4. **트리거 탭**:
+   - 새로 만들기 클릭
+   - 매일, 오전 8:00 설정
+5. **동작 탭**:
+   - 새로 만들기 클릭
+   - 프로그램 시작 선택
+   - 프로그램: `NewsScraperScheduler.exe` 경로 입력
+   - 인수 추가: `--now`
+6. 확인 클릭
+
 ## 사용 방법
 
 ### 즉시 실행 (테스트용)

@@ -1,0 +1,7 @@
+# 개발 및 빌드용 패키지
+
+# 프로그램 실행에 필요한 패키지
+-r requirements.txt
+
+# EXE 빌드용 (Windows)
+pyinstaller==6.3.0

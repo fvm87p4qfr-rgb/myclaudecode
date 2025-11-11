@@ -41,3 +41,8 @@ Thumbs.db
 
 # Logs
 *.log
+cron.log
+scraper.log
+
+# PyInstaller
+*.spec
